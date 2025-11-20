@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Enter size of array: ");
+    scanf("%d", &n);
+
+    int a[n];
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+    }
+
+    int pivot = -1;
+
+    for (int i = 0; i < n; i++) {
+        int left_sum = 0;
+        int right_sum = 0;
+
+        for (int j = 0; j < i; j++) {
+            left_sum += a[j];
+        }
+
+        for (int j = i + 1; j < n; j++) {
+            right_sum += a[j];
+        }
+
+        if (left_sum == right_sum) {
+            pivot = i;
+            break;
+        }
+    }
+
+    printf("%d\n", pivot);
+
+    return 0;
+}
